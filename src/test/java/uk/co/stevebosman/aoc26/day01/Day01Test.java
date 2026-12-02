@@ -1,4 +1,4 @@
-package uk.co.stevebosman.aoc26;
+package uk.co.stevebosman.aoc26.day01;
 
 import org.junit.jupiter.api.Test;
 
