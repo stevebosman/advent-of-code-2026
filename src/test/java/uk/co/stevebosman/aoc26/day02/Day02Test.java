@@ -34,4 +34,28 @@ class Day02Test {
 
     assertEquals(0L, actual);
   }
+
+  @ParameterizedTest
+  @CsvSource({
+          "rybryb, 32",
+          "vrvbvg, 33",
+          "vvvvvv, 35",
+          "groovyyoyo, 55",
+          "roygbvroygbvroygbv, 103",
+  })
+  void givenExampleValuesCanFindLongestDistance(final String instructions, final long expected) {
+    final long actual = instance.longestDistance(instructions);
+
+    assertEquals(expected, actual);
+  }
+
+  @Test
+  void givenInput01ValuesCanFindLongestDistance() {
+    final String instructions = assertDoesNotThrow(
+            () -> Files.readString(Path.of("src", "test", "resources", "Day02Input01.txt")));
+
+    final long actual = instance.longestDistance(instructions);
+
+    assertEquals(0L, actual);
+  }
 }

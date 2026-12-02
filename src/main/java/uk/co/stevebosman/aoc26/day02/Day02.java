@@ -1,7 +1,10 @@
 package uk.co.stevebosman.aoc26.day02;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Day02 {
   public long distanceTravelled(final String rawInstructions) {
@@ -15,15 +18,32 @@ public class Day02 {
     long distance = 0L;
     for (final int nextWaypointId : waypointIds) {
       if (lastWaypointId == nextWaypointId) {
-        distance += Waypoint.values().length;
+        distance += Waypoint.COUNT;
       } else if (lastWaypointId < nextWaypointId) {
         distance += nextWaypointId - lastWaypointId;
       } else {
-        distance += 6 - (lastWaypointId - nextWaypointId);
+        distance += Waypoint.COUNT - (lastWaypointId - nextWaypointId);
       }
       lastWaypointId = nextWaypointId;
     }
 
     return distance;
+  }
+
+  public long longestDistance(final String rawInstructions) {
+    final List<Waypoint> waypoints = new ArrayList<>();
+    for (int i = 0; i < rawInstructions.length(); i++) {
+      waypoints.add(Waypoint.toWaypoint(rawInstructions.charAt(i)));
+    }
+    waypoints.sort(Comparator.comparingInt(Enum::ordinal));
+
+    final String sortedInstruction = waypoints.reversed().stream()
+                             .map(Waypoint::getCodeString)
+                             .reduce("", (s, c) -> s + c);
+    // starting waypoint is the group of characters at the end which need to be moved to the front
+    final int pos = sortedInstruction.indexOf(sortedInstruction.charAt(sortedInstruction.length()-1));
+    final String instruction = sortedInstruction.substring(pos) + sortedInstruction.substring(0, pos);
+
+    return distanceTravelled(instruction);
   }
 }
