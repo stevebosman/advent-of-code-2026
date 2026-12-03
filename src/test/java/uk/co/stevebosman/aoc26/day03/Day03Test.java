@@ -26,7 +26,25 @@ class Day03Test {
   })
   void canCountSquares(final String filename, final long expected) {
     final List<String> grid = assertDoesNotThrow(() -> Files.readAllLines(Path.of("src", "test", "resources", filename)));
-    final long actual = new Day03().countSquares(grid);
+    final long actual = new Day03(grid).countSquares();
+    assertEquals(expected, actual);
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+          "Day03Example11.txt, 1",
+          "Day03Example12.txt, 1",
+          "Day03Example13.txt, 1",
+          "Day03Example14.txt, 1",
+          "Day03Example15.txt, 6",
+          "Day03Example16.txt, 6",
+          "Day03Example17.txt, 5",
+          "Day03Example18.txt, 196",
+          "Day03Input01.txt, 0",
+  })
+  void canCountRotatedSquares(final String filename, final long expected) {
+    final List<String> grid = assertDoesNotThrow(() -> Files.readAllLines(Path.of("src", "test", "resources", filename)));
+    final long actual = new Day03(grid).countRotatedSquares();
     assertEquals(expected, actual);
   }
 }
