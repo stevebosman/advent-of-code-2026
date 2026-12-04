@@ -28,7 +28,7 @@ class Day02Test {
   @Test
   void givenInput01ValuesCanFindDistanceTravelled() {
     final String instructions = assertDoesNotThrow(
-            () -> Files.readString(Path.of("src", "test", "resources", "Day02Input01.txt")));
+            () -> Files.readString(Path.of("src", "test", "resources", "2026", "day02", "Day02Input01.txt")));
 
     final long actual = instance.distanceTravelled(instructions);
 
@@ -52,7 +52,7 @@ class Day02Test {
   @Test
   void givenInput01ValuesCanFindLongestDistance() {
     final String instructions = assertDoesNotThrow(
-            () -> Files.readString(Path.of("src", "test", "resources", "Day02Input01.txt")));
+            () -> Files.readString(Path.of("src", "test", "resources", "2026/day02/Day02Input01.txt")));
 
     final long actual = instance.longestDistance(instructions);
 

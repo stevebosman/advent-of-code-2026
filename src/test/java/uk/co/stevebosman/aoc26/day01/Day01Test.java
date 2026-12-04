@@ -15,7 +15,7 @@ class Day01Test {
   @Test
   void givenExample01ValuesCanFindMostCommon() {
     final List<String> rawEntries = assertDoesNotThrow(
-            () -> Files.readAllLines(Path.of("src", "test", "resources", "Day01Example01.txt")));
+            () -> Files.readAllLines(Path.of("src", "test", "resources", "2026","day01","Day01Example01.txt")));
     final List<Long> entries = rawEntries.stream()
                                          .map(Long::parseLong)
                                          .toList();
@@ -28,7 +28,7 @@ class Day01Test {
   @Test
   void givenInput01ValuesCanFindMostCommon() {
     final List<String> rawEntries = assertDoesNotThrow(
-            () -> Files.readAllLines(Path.of("src", "test", "resources", "Day01Input01.txt")));
+            () -> Files.readAllLines(Path.of("src", "test", "resources", "2026","day01","Day01Input01.txt")));
     final List<Long> entries = rawEntries.stream()
                                          .map(Long::parseLong)
                                          .toList();
@@ -41,7 +41,7 @@ class Day01Test {
   @Test
   void givenExample01ValuesCanFindLeastCommon() {
     final List<String> rawEntries = assertDoesNotThrow(
-            () -> Files.readAllLines(Path.of("src", "test", "resources", "Day01Example01.txt")));
+            () -> Files.readAllLines(Path.of("src", "test", "resources", "2026","day01","Day01Example01.txt")));
     final List<Long> entries = rawEntries.stream()
                                          .map(Long::parseLong)
                                          .toList();
@@ -54,7 +54,7 @@ class Day01Test {
   @Test
   void givenInput01ValuesCanFindLeastCommon() {
     final List<String> rawEntries = assertDoesNotThrow(
-            () -> Files.readAllLines(Path.of("src", "test", "resources", "Day01Input01.txt")));
+            () -> Files.readAllLines(Path.of("src", "test", "resources", "2026","day01","Day01Input01.txt")));
     final List<Long> entries = rawEntries.stream()
                                          .map(Long::parseLong)
                                          .toList();
