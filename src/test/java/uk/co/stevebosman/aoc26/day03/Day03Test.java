@@ -7,7 +7,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class Day03Test {
   @ParameterizedTest
@@ -25,7 +26,8 @@ class Day03Test {
           "Day03Input01.txt, 0",
   })
   void canCountSquares(final String filename, final long expected) {
-    final List<String> grid = assertDoesNotThrow(() -> Files.readAllLines(Path.of("src", "test", "resources", "2026", "day03", filename)));
+    final List<String> grid = assertDoesNotThrow(
+            () -> Files.readAllLines(Path.of("src", "test", "resources", "2026", "day03", filename)));
     final long actual = new Day03(grid).countSquares();
     assertEquals(expected, actual);
   }
@@ -43,7 +45,8 @@ class Day03Test {
           "Day03Input01.txt, 0",
   })
   void canCountRotatedSquares(final String filename, final long expected) {
-    final List<String> grid = assertDoesNotThrow(() -> Files.readAllLines(Path.of("src", "test", "resources", "2026", "day03", filename)));
+    final List<String> grid = assertDoesNotThrow(
+            () -> Files.readAllLines(Path.of("src", "test", "resources", "2026", "day03", filename)));
     final long actual = new Day03(grid).countRotatedSquares();
     assertEquals(expected, actual);
   }

@@ -79,9 +79,9 @@ public class Day03 {
     final int distanceY = potentialTopRightVertex.y() - potentialTopLeftVertex.y();
 
     final Coordinate potentialBottomLeftVertex = new Coordinate(potentialTopLeftVertex.x() - distanceY,
-                                                 potentialTopLeftVertex.y() + distanceX);
+                                                                potentialTopLeftVertex.y() + distanceX);
     final Coordinate potentialBottomRightVertex = new Coordinate(potentialTopRightVertex.x() - distanceY,
-                                                 potentialTopRightVertex.y() + distanceX);
+                                                                 potentialTopRightVertex.y() + distanceX);
 
     return isTree(grid, potentialBottomLeftVertex) && isTree(grid, potentialBottomRightVertex);
   }

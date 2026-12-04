@@ -2,7 +2,6 @@ package uk.co.stevebosman.aoc26.day04;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import uk.co.stevebosman.aoc26.day03.Day03;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -49,7 +48,7 @@ class Day04Test {
   })
   void minimalInstructionTotalPart2(final String filename, final long expected) {
     final String corruptedBarcode = assertDoesNotThrow(() -> {
-      try(final Stream<String> lines = Files.lines(
+      try (final Stream<String> lines = Files.lines(
               Path.of("src", "test", "resources", "2026", "day04", filename))) {
         return lines.reduce("", (a, s) -> a + s);
       }

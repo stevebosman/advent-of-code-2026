@@ -14,7 +14,7 @@ public enum Waypoint {
 
   Waypoint(final char code) {
     this.code = code;
-    this.codeString = ""+code;
+    this.codeString = "" + code;
   }
 
   public static Waypoint toWaypoint(final char code) {
@@ -28,12 +28,15 @@ public enum Waypoint {
 
   public Waypoint next() {
     final int nextOrdinal = this.ordinal() + 1;
-    return nextOrdinal == COUNT ? Waypoint.values()[0] : Waypoint.values()[nextOrdinal];
+    return nextOrdinal == COUNT
+           ? Waypoint.values()[0]
+           : Waypoint.values()[nextOrdinal];
   }
 
   public char getCode() {
     return code;
   }
+
   public String getCodeString() {
     return codeString;
   }

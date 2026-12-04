@@ -3,8 +3,6 @@ package uk.co.stevebosman.aoc26.day02;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 public class Day02 {
   public long distanceTravelled(final String rawInstructions) {
@@ -37,11 +35,12 @@ public class Day02 {
     }
     waypoints.sort(Comparator.comparingInt(Enum::ordinal));
 
-    final String sortedInstruction = waypoints.reversed().stream()
-                             .map(Waypoint::getCodeString)
-                             .reduce("", (s, c) -> s + c);
+    final String sortedInstruction = waypoints.reversed()
+                                              .stream()
+                                              .map(Waypoint::getCodeString)
+                                              .reduce("", (s, c) -> s + c);
     // starting waypoint is the group of characters at the end which need to be moved to the front
-    final int pos = sortedInstruction.indexOf(sortedInstruction.charAt(sortedInstruction.length()-1));
+    final int pos = sortedInstruction.indexOf(sortedInstruction.charAt(sortedInstruction.length() - 1));
     final String instruction = sortedInstruction.substring(pos) + sortedInstruction.substring(0, pos);
 
     return distanceTravelled(instruction);
