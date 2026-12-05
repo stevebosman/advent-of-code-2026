@@ -3,7 +3,9 @@ package uk.co.stevebosman.aoc26.day05;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.NavigableSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 public class Day05 {
   final List<FancyMicrowaveButton> buttons;
@@ -38,5 +40,23 @@ public class Day05 {
       }
     }
     return result;
+  }
+
+  public long totalPossible() {
+    final NavigableSet<Long> toProcess = new TreeSet<>();
+    toProcess.add(0L);
+    final Set<Long> processed = new HashSet<>();
+    while (!toProcess.isEmpty()) {
+      final Long processing = toProcess.removeFirst();
+      processed.add(processing);
+      for (final FancyMicrowaveButton button3 : buttons) {
+        final long buttonResult = button3.press(processing);
+        if (buttonResult < 10000 && !toProcess.contains(buttonResult) && !processed.contains(buttonResult)) {
+          toProcess.add(buttonResult);
+        }
+      }
+    }
+    return processed.stream()
+                    .reduce(0L, Long::sum);
   }
 }
