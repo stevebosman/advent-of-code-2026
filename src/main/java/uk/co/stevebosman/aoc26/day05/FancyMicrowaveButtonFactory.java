@@ -20,7 +20,7 @@ public class FancyMicrowaveButtonFactory {
       final String to = buttonText.substring(arrowLoc+2);
       return currentValue -> Long.parseLong(Long.toString(currentValue).replaceAll(from, to));
     } else {
-      return currentValue -> currentValue * 10 + Long.parseLong(buttonText);
+      return new FancyMicrowaveDigitButton(Long.parseLong(buttonText));
     }
   }
 }

@@ -13,6 +13,7 @@ class Day05Test {
   @ParameterizedTest
   @CsvSource({
           "Day05Example01.txt, 4268",
+          "Day05Input01.txt, 0",
   })
   void minimalInstructionTotalPart2(final String filename, final long expected) {
     final String buttons = assertDoesNotThrow(() -> Files.readString(Path.of("src", "test", "resources", "2026", "day05", filename)));
