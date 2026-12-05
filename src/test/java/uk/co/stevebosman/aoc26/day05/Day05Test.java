@@ -1,7 +1,23 @@
 package uk.co.stevebosman.aoc26.day05;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class Day05Test {
+  @ParameterizedTest
+  @CsvSource({
+          "Day05Example01.txt, 4268",
+  })
+  void minimalInstructionTotalPart2(final String filename, final long expected) {
+    final String buttons = assertDoesNotThrow(() -> Files.readString(Path.of("src", "test", "resources", "2026", "day05", filename)));
+    final long actual = new Day05(buttons).totalResults();
+    assertEquals(expected, actual);
+  }
 
 }
