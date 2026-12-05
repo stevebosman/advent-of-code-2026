@@ -7,15 +7,11 @@ import java.util.Set;
 
 public class Day05 {
   final List<FancyMicrowaveButton> buttons;
-  final List<FancyMicrowaveButton> startingButtons;
 
   public Day05(final String buttonsText) {
     this.buttons = Arrays.stream(buttonsText.split(" "))
                          .map(FancyMicrowaveButtonFactory::toButton)
                          .toList();
-    this.startingButtons = buttons.stream()
-                                  .filter(b -> b instanceof FancyMicrowaveDigitButton)
-                                  .toList();
   }
 
   private static long checkUniqueResult(final Set<Long> values, final long buttonResult) {

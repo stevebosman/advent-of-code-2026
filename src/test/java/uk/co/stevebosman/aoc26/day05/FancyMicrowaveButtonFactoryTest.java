@@ -3,7 +3,7 @@ package uk.co.stevebosman.aoc26.day05;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class FancyMicrowaveButtonFactoryTest {
   @ParameterizedTest
@@ -20,6 +20,7 @@ class FancyMicrowaveButtonFactoryTest {
           "[bksp],2,0",
   })
   void toButton(final String buttonText, final long startValue, final long expected) {
-    assertEquals(expected, FancyMicrowaveButtonFactory.toButton(buttonText).press(startValue));
+    assertEquals(expected, FancyMicrowaveButtonFactory.toButton(buttonText)
+                                                      .press(startValue));
   }
 }

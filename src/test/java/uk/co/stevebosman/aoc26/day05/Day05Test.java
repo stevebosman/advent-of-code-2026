@@ -5,9 +5,9 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class Day05Test {
   @ParameterizedTest
@@ -16,7 +16,8 @@ class Day05Test {
           "Day05Input01.txt, 0",
   })
   void minimalInstructionTotalPart2(final String filename, final long expected) {
-    final String buttons = assertDoesNotThrow(() -> Files.readString(Path.of("src", "test", "resources", "2026", "day05", filename)));
+    final String buttons = assertDoesNotThrow(
+            () -> Files.readString(Path.of("src", "test", "resources", "2026", "day05", filename)));
     final long actual = new Day05(buttons).totalResults();
     assertEquals(expected, actual);
   }
