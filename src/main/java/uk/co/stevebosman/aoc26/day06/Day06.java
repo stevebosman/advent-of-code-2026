@@ -221,12 +221,42 @@ public class Day06 {
         }
       }
     }
-//    System.out.println("potentialsText:\n" + Arrays.stream(potentialsText)
-//                                         .map(
-//                                                 l -> Arrays.stream(l)
-//                                                            .collect(Collectors.joining(", ", "[", "]"))
-//                                         )
-//                                         .collect(Collectors.joining("\n")));
+
+
+    /*
+     Manual Steps:
+
+    target:
+    1:47,30
+    2:29,59
+    3:56,35
+
+
+    1: (x,y) = 36,13
+    2: (x,y) = 7,31
+    3: (x,y) = 31,4
+    2026: (x,y) = 9,18
+
+    flip and negate
+
+    1: (x,y) = -13,-36
+    2: (x,y) = -31,-7
+    3: (x,y) = -4,-31
+    2026: (x,y) = -18,-9
+
+    add (31,36)
+    1: (x,y) = 18,0
+    2: (x,y) = 0,29
+    3: (x,y) = 27,5
+    2026: (x,y) = 13,27
+
+    add (29,30)
+    1: (x,y) = 47,40
+    2: (x,y) = 29,59
+    3: (x,y) = 56,35
+    2026: (x,y) = 42,57
+
+    */
 
     return grid;
   }
