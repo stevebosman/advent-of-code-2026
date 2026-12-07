@@ -23,7 +23,7 @@ class Day03Test {
           "Day03Example08.txt, 2",
           "Day03Example09.txt, 5",
           "Day03Example10.txt, 30",
-          "Day03Input01.txt, 0",
+          "Day03Input01.txt, 264",
   })
   void canCountSquares(final String filename, final long expected) {
     final List<String> grid = assertDoesNotThrow(
@@ -42,7 +42,7 @@ class Day03Test {
           "Day03Example16.txt, 6",
           "Day03Example17.txt, 5",
           "Day03Example18.txt, 196",
-          "Day03Input01.txt, 0",
+          "Day03Input01.txt, 941",
   })
   void canCountRotatedSquares(final String filename, final long expected) {
     final List<String> grid = assertDoesNotThrow(

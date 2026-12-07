@@ -32,7 +32,7 @@ class Day02Test {
 
     final long actual = instance.distanceTravelled(instructions);
 
-    assertEquals(0L, actual);
+    assertEquals(3697L, actual);
   }
 
   @ParameterizedTest
@@ -56,6 +56,6 @@ class Day02Test {
 
     final long actual = instance.longestDistance(instructions);
 
-    assertEquals(0L, actual);
+    assertEquals(6109L, actual);
   }
 }

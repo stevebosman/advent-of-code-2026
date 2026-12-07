@@ -13,7 +13,7 @@ class Day05Test {
   @ParameterizedTest
   @CsvSource({
           "Day05Example01.txt, 4268",
-          "Day05Input01.txt, 0",
+          "Day05Input01.txt, 20445",
   })
   void totalResults(final String filename, final long expected) {
     final String buttons = assertDoesNotThrow(
@@ -25,7 +25,7 @@ class Day05Test {
   @ParameterizedTest
   @CsvSource({
           "Day05Example01.txt, 35332647",
-          "Day05Input01.txt, 0",
+          "Day05Input01.txt, 40091834",
   })
   void totalPossible(final String filename, final long expected) {
     final String buttons = assertDoesNotThrow(

@@ -35,7 +35,7 @@ class Day01Test {
 
     final long actual = instance.mostCommon(entries);
 
-    assertEquals(0L, actual);
+    assertEquals(26547168L, actual);
   }
 
   @Test
@@ -61,6 +61,6 @@ class Day01Test {
 
     final long actual = instance.leastCommon(entries);
 
-    assertEquals(0L, actual);
+    assertEquals(44242704L, actual);
   }
 }

@@ -32,7 +32,7 @@ class Day04Test {
   @ParameterizedTest
   @CsvSource({
           "Day04Example01.txt, 16",
-          "Day04Input01.txt, 0",
+          "Day04Input01.txt, 8048",
   })
   void minimalInstructionTotal(final String filename, final long expected) {
     final List<String> corruptedBarcodes = assertDoesNotThrow(() -> Files.readAllLines(
@@ -44,7 +44,7 @@ class Day04Test {
   @ParameterizedTest
   @CsvSource({
           "Day04Example02.txt, 16",
-          "Day04Input01.txt, 0",
+          "Day04Input01.txt, 1846",
   })
   void minimalInstructionTotalPart2(final String filename, final long expected) {
     final String corruptedBarcode = assertDoesNotThrow(() -> {

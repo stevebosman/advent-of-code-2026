@@ -16,8 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class Day07Test {
   @ParameterizedTest
   @CsvSource({
-          "Day07Example01.txt, 10185,13797",
-          "Day07Input01.txt, 0,0",
+          "Day07Example01.txt, 10185, 13797",
+          "Day07Input01.txt, 19621, 15815",
   })
   void totalResults(final String filename, final int expectedX, final int expectedY) {
     final List<String> locations = assertDoesNotThrow(
