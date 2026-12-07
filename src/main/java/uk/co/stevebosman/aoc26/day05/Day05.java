@@ -49,8 +49,8 @@ public class Day05 {
     while (!toProcess.isEmpty()) {
       final Long processing = toProcess.removeFirst();
       processed.add(processing);
-      for (final FancyMicrowaveButton button3 : buttons) {
-        final long buttonResult = button3.press(processing);
+      for (final FancyMicrowaveButton button : buttons) {
+        final long buttonResult = button.press(processing);
         if (buttonResult < 10000 && !toProcess.contains(buttonResult) && !processed.contains(buttonResult)) {
           toProcess.add(buttonResult);
         }
