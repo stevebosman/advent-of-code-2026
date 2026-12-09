@@ -2,8 +2,6 @@ package uk.co.stevebosman.aoc26.day07;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import uk.co.stevebosman.aoc26.day05.Day05;
-import uk.co.stevebosman.aoc26.day06.Day06;
 import uk.co.stevebosman.aoc26.util.Coordinate;
 
 import java.nio.file.Files;
